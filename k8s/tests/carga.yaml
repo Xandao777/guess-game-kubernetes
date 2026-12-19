@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: carga-backend
+  namespace: guess-game
+spec:
+  activeDeadlineSeconds: 360
+  ttlSecondsAfterFinished: 300
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: carga-backend
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: carga
+          image: python:3.12-slim-bookworm
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "1"
+              memory: 128Mi
+          command: [python, -u, -c]
+          args:
+            - |
+              from concurrent.futures import ThreadPoolExecutor
+              import time
+              import urllib.request
+
+              deadline = time.monotonic() + 300
+
+              def worker(_):
+                  count = 0
+                  while time.monotonic() < deadline:
+                      try:
+                          with urllib.request.urlopen("http://backend:5000/health", timeout=3) as response:
+                              response.read()
+                          count += 1
+                      except Exception:
+                          time.sleep(0.1)
+                  return count
+
+              with ThreadPoolExecutor(max_workers=32) as pool:
+                  print("Requisicoes concluidas:", sum(pool.map(worker, range(32))))

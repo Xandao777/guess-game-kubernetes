@@ -1,0 +1,58 @@
+{
+  "context": "k3d-guess-game",
+  "inicio": "2026-12-03T02:35:06.115321+00:00",
+  "testes": [
+    "frontend, jogo e distribuicao entre Pods pelo Service",
+    "recuperacao apos remover um Pod do backend",
+    "jogo preservado no mesmo PVC apos recriar o PostgreSQL",
+    "HPA aumentou replicas com carga HTTP na aplicacao",
+    "HPA retornou ao minimo sem perder o jogo"
+  ],
+  "pods_atendendo": [
+    "backend-5678bf85df-6c87m",
+    "backend-5678bf85df-9j6hb"
+  ],
+  "replicas_iniciais": 2,
+  "replicas_sob_carga": 4,
+  "hpa_sob_carga": {
+    "conditions": [
+      {
+        "lastTransitionTime": "2026-12-03T02:34:05Z",
+        "message": "the HPA controller was able to update the target scale to 4",
+        "reason": "SucceededRescale",
+        "status": "True",
+        "type": "AbleToScale"
+      },
+      {
+        "lastTransitionTime": "2026-12-03T02:35:50Z",
+        "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
+        "reason": "ValidMetricFound",
+        "status": "True",
+        "type": "ScalingActive"
+      },
+      {
+        "lastTransitionTime": "2026-12-03T02:35:50Z",
+        "message": "the desired replica count is increasing faster than the maximum scale rate",
+        "reason": "ScaleUpLimit",
+        "status": "True",
+        "type": "ScalingLimited"
+      }
+    ],
+    "currentMetrics": [
+      {
+        "resource": {
+          "current": {
+            "averageUtilization": 468,
+            "averageValue": "234m"
+          },
+          "name": "cpu"
+        },
+        "type": "Resource"
+      }
+    ],
+    "currentReplicas": 2,
+    "desiredReplicas": 4,
+    "lastScaleTime": "2026-12-03T02:35:50Z"
+  },
+  "resultado": "OK"
+}

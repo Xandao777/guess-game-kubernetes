@@ -1,0 +1,13 @@
+images:
+  backend: docker.io/alexjanuariio/guess-game-backend:k8s-1.0.0
+  frontend: docker.io/alexjanuariio/guess-game-frontend:k8s-1.0.0
+  postgres: postgres:16.10-bookworm
+database:
+  password: guess_local
+persistence:
+  storageClass: local-path
+  size: 1Gi
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 5
+  cpuPercent: 70

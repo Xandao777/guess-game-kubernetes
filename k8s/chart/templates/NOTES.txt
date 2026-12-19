@@ -1,0 +1,9 @@
+Para acessar o jogo:
+
+kubectl -n {{ .Release.Namespace }} port-forward service/frontend 8081:80
+
+Abra http://localhost:8081
+
+Para acompanhar a escalabilidade:
+
+kubectl -n {{ .Release.Namespace }} get hpa backend -w
