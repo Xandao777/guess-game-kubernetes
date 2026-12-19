@@ -1,6 +1,6 @@
 {
-  "context": "k3d-guess-game",
-  "inicio": "2026-12-03T02:35:06.115321+00:00",
+  "context": "k3d-guess-entrega-feb54969",
+  "inicio": "2026-12-19T18:51:18.020734+00:00",
   "testes": [
     "frontend, jogo e distribuicao entre Pods pelo Service",
     "recuperacao apos remover um Pod do backend",
@@ -9,32 +9,32 @@
     "HPA retornou ao minimo sem perder o jogo"
   ],
   "pods_atendendo": [
-    "backend-5678bf85df-6c87m",
-    "backend-5678bf85df-9j6hb"
+    "backend-794c9646b-phtmx",
+    "backend-794c9646b-s8qjs"
   ],
   "replicas_iniciais": 2,
   "replicas_sob_carga": 4,
   "hpa_sob_carga": {
     "conditions": [
       {
-        "lastTransitionTime": "2026-12-03T02:34:05Z",
+        "lastTransitionTime": "2026-12-19T18:51:01Z",
         "message": "the HPA controller was able to update the target scale to 4",
         "reason": "SucceededRescale",
         "status": "True",
         "type": "AbleToScale"
       },
       {
-        "lastTransitionTime": "2026-12-03T02:35:50Z",
+        "lastTransitionTime": "2026-12-19T18:52:16Z",
         "message": "the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)",
         "reason": "ValidMetricFound",
         "status": "True",
         "type": "ScalingActive"
       },
       {
-        "lastTransitionTime": "2026-12-03T02:35:50Z",
-        "message": "the desired replica count is increasing faster than the maximum scale rate",
-        "reason": "ScaleUpLimit",
-        "status": "True",
+        "lastTransitionTime": "2026-12-19T18:52:46Z",
+        "message": "the desired count is within the acceptable range",
+        "reason": "DesiredWithinRange",
+        "status": "False",
         "type": "ScalingLimited"
       }
     ],
@@ -42,8 +42,8 @@
       {
         "resource": {
           "current": {
-            "averageUtilization": 468,
-            "averageValue": "234m"
+            "averageUtilization": 135,
+            "averageValue": "67m"
           },
           "name": "cpu"
         },
@@ -52,7 +52,7 @@
     ],
     "currentReplicas": 2,
     "desiredReplicas": 4,
-    "lastScaleTime": "2026-12-03T02:35:50Z"
+    "lastScaleTime": "2026-12-19T18:52:46Z"
   },
   "resultado": "OK"
 }
